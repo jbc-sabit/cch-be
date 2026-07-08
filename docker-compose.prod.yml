@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: gunicorn config.asgi:application \
+                --bind 0.0.0.0:8000 \
+                --workers 4 \
+                --worker-class uvicorn.workers.UvicornWorker \
+                --timeout 300 \
+                --access-logfile - \
+                --error-logfile -
+    restart: unless-stopped

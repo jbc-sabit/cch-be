@@ -1,0 +1,41 @@
+# VCS / editor
+.git
+.gitignore
+.gitattributes
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Env / secrets — NEVER bake these into the image
+.env
+.env.*
+*.pem
+*.key
+
+# Project artifacts not needed inside the image
+staticfiles/
+mediafiles/
+media/
+db.sqlite3
+*.log
+
+# Docker / CI files
+Dockerfile
+docker-compose*.yml
+.dockerignore
+.github/
+
+# Docs / misc
+README.md
+docs/
+tests/
