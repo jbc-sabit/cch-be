@@ -12,7 +12,8 @@ dependencies = [
     "markdown>=3.10.2",
     "psycopg2-binary>=2.9.12",
     "uvicorn>=0.50.2",
-    "drf-spectacular>=0.30.0"
+    "drf-spectacular>=0.30.0",
+    "pydantic>=2.13.4",
 ]
 
 [dependency-groups]
