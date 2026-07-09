@@ -22,6 +22,7 @@ from .serializers import ExtractSerializer
                 "image_urls": ["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
                 "system_prompt": "You are an expert document analyzer",
                 "human_prompt": "Extract all text from these images",
+                "document_type": "invoice",
                 "model": "gemini-2.5-pro",
             },
             request_only=True,
@@ -41,19 +42,26 @@ def extract(request):
     Extract information from images using provided prompts.
     
     Request body:
-    - model
     - image_urls: array of URLs
     - system_prompt: string
     - human_prompt: string
+    - document_type: string (e.g., invoice, passport, receipt)
+    - model: string (e.g., gemini-2.5-pro)
     """
     serializer = ExtractSerializer(data=request.data)
 
     if not serializer.is_valid():
-        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     validated_data = serializer.validated_data
 
-    result = extract_data_from_images(validated_data.get("image_urls"),validated_data.get("system_promt"),validated_data.get("human_prompt"),validated_data.get("model"))
+    result = extract_data_from_images(
+        image_urls=validated_data.get("image_urls"),
+        system_prompt=validated_data.get("system_prompt"),
+        human_prompt=validated_data.get("human_prompt"),
+        document_type=validated_data.get("document_type"),
+        model=validated_data.get("model")
+    )
 
     return Response(
         result,
