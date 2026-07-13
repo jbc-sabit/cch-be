@@ -20,6 +20,7 @@ env = environ.Env(
     # set casting, default value
     DEBUG=(bool, False)
 )
+environ.Env.read_env(BASE_DIR / ".env")
 
 DEPLOY_ENV = env("DEPLOY_ENV", default="local")
 
