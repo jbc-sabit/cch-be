@@ -95,3 +95,7 @@ secrets/
 
 # --- OS ---
 Thumbs.db
+
+# --- CLI ---
+.kilo
+.commandcode

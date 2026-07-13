@@ -22,8 +22,8 @@ from .serializers import ExtractSerializer
                 "image_urls": ["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
                 "system_prompt": "You are an expert document analyzer",
                 "human_prompt": "Extract all text from these images",
-                "document_type": "invoice",
-                "model": "gemini-2.5-pro",
+                "model": "gemini-2.5-flash",
+                "document_type":"電子同意書"
             },
             request_only=True,
         ),
@@ -56,12 +56,11 @@ def extract(request):
     validated_data = serializer.validated_data
 
     result = extract_data_from_images(
-        image_urls=validated_data.get("image_urls"),
-        system_prompt=validated_data.get("system_prompt"),
-        human_prompt=validated_data.get("human_prompt"),
-        document_type=validated_data.get("document_type"),
-        model=validated_data.get("model")
-    )
+        validated_data.get("image_urls"),
+        validated_data.get("system_prompt"),
+        validated_data.get("human_prompt"),
+        validated_data.get("model"),
+        validated_data.get("document_type"))
 
     return Response(
         result,
