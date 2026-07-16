@@ -79,6 +79,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 ENTRYPOINT ["/entrypoint.sh"]
 
-# Gunicorn as process manager, Uvicorn as the ASGI worker class.
-# Tune --workers to (2 x CPU cores) + 1; adjust via env/CMD override if needed.
 CMD ["python","manage.py","runserver"]
