@@ -16,3 +16,5 @@ class ExtractSerializer(serializers.Serializer):
         help_text="Human prompt for the extraction process"
     )
     model = serializers.CharField(required=True,help_text="Model name")
+
+

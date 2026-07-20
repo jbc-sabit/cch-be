@@ -31,7 +31,7 @@
 #     } 
 
 
-from apps.checker.ai_services.graph import workflow
+from apps.checker.ai_services.graph2 import workflow
 
 
 def extract_data_from_images( urls: list[str], system_prompt: str, human_prompt: str, model: str, document_type: str,):
